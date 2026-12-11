@@ -1,0 +1,400 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Charging Map | EV Aggregator</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="map.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">
+        ⚡ EV Aggregator
+    </a>
+
+    <nav>
+        <a id="dashboardLink" href="user-dashboard.html">
+            Dashboard
+        </a>
+        <a href="#map">Charging Map</a>
+        <a href="#results">Charging Stations</a>
+        <button id="logoutButton" class="outline-button">
+            Logout
+        </button>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">INDIA'S COMMUNITY CHARGING PLATFORM</span>
+
+        <h1>Find your next <span>charge.</span></h1>
+
+        <p>
+            Discover public and community EV charging
+            facilities across India.
+        </p>
+    </section>
+
+    <!-- Location Search -->
+
+    <section class="panel">
+
+        <h2>📍 Choose Your Location</h2>
+
+        <form id="locationForm" class="location-search">
+
+            <input
+                id="cityInput"
+                type="search"
+                placeholder="Enter city, locality or PIN code"
+                required
+            >
+
+            <button id="searchLocationButton"
+                    class="primary-button"
+                    type="submit">
+                Search Location
+            </button>
+
+            <button id="locationButton"
+                    class="outline-button"
+                    type="button">
+                ◎ Use My Location
+            </button>
+
+        </form>
+
+        <p id="locationStatus" class="location-status"
+           aria-live="polite">
+            Default location: Davanagere, Karnataka
+        </p>
+
+        <p class="muted">
+            Location search uses OpenStreetMap Nominatim.
+            Enter only a city, PIN code or public locality.
+        </p>
+
+    </section>
+
+    <!-- Vehicle Selection -->
+
+    <section>
+
+        <h2>Select Your Vehicle</h2>
+
+        <div class="vehicle-grid">
+
+            <button class="vehicle-button active"
+                    data-vehicle="two-wheeler">
+
+                <span>🛵</span>
+                <h3>Electric Two-Wheeler</h3>
+                <p>Electric scooters and bikes</p>
+
+            </button>
+
+            <button class="vehicle-button"
+                    data-vehicle="car">
+
+                <span>🚘</span>
+                <h3>Electric Car</h3>
+                <p>Electric four-wheelers</p>
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- Filters -->
+
+    <section class="panel">
+
+        <h2>Find Suitable Chargers</h2>
+
+        <div class="filter-grid">
+
+            <div>
+                <label>Search Charger</label>
+                <input id="searchInput"
+                       placeholder="Charger name or area">
+            </div>
+
+            <div>
+                <label>Charging Type</label>
+
+                <select id="typeFilter">
+                    <option value="all">All Types</option>
+                    <option value="Public">Public Station</option>
+                    <option value="Home">Home Charger</option>
+                    <option value="Shop">Shop Charger</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Connector Type</label>
+
+                <select id="connectorFilter">
+                    <option value="all">All Connectors</option>
+                    <option>Portable AC</option>
+                    <option>3-pin socket</option>
+                    <option>LECCS</option>
+                    <option>Type 2</option>
+                    <option>CCS2</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Maximum Price</label>
+
+                <select id="priceFilter">
+                    <option value="all">Any Price</option>
+                    <option value="10">₹10/kWh</option>
+                    <option value="15">₹15/kWh</option>
+                    <option value="20">₹20/kWh</option>
+                    <option value="30">₹30/kWh</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Minimum Charging Power</label>
+
+                <select id="powerFilter">
+                    <option value="0">Any Power</option>
+                    <option value="1">1 kW</option>
+                    <option value="3">3 kW</option>
+                    <option value="7">7 kW</option>
+                    <option value="22">22 kW</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Search Radius</label>
+
+                <select id="radiusFilter">
+                    <option value="2">Within 2 km</option>
+                    <option value="5">Within 5 km</option>
+                    <option value="10" selected>Within 10 km</option>
+                    <option value="25">Within 25 km</option>
+                    <option value="50">Within 50 km</option>
+                    <option value="all">All Distances</option>
+                </select>
+            </div>
+
+            <div>
+                <label>Sort By</label>
+
+                <select id="sortFilter">
+                    <option value="distance">Nearest First</option>
+                    <option value="price">Lowest Price</option>
+                    <option value="rating">Highest Rating</option>
+                    <option value="power">Highest Power</option>
+                </select>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Statistics -->
+
+    <section class="stats-grid">
+
+        <div class="stat-card">
+            <p>Matching Chargers</p>
+            <h2 id="totalCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Listed as Available</p>
+            <h2 id="availableCount">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Lowest Price</p>
+            <h2 id="lowestPrice">--</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Nearest Charger</p>
+            <h2 id="nearestDistance">--</h2>
+        </div>
+
+    </section>
+
+    <!-- Interactive Map -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <h2>🗺️ Explore Charging Locations</h2>
+
+            <button id="resetMapButton"
+                    class="outline-button">
+                Reset Map
+            </button>
+
+        </div>
+
+        <div id="map"></div>
+
+        <div class="map-legend">
+            <span>🔵 Search Location</span>
+            <span>🟢 Home Charger</span>
+            <span>🟠 Shop Charger</span>
+            <span>🟣 Public Station</span>
+        </div>
+
+        <p class="muted">
+            Academic prototype. Charger listings are
+            demonstration or unverified host records.
+        </p>
+
+    </section>
+
+    <!-- Charger Results -->
+
+    <section id="results">
+
+        <div class="section-heading">
+            <h2>Nearby Charging Points</h2>
+            <p id="resultCount">0 charging points</p>
+        </div>
+
+        <div id="chargerList" class="charger-grid"></div>
+
+    </section>
+
+    <!-- Charging Host Registration -->
+
+    <section id="hostSection" class="panel hidden">
+
+        <h2>Register Your Charging Location</h2>
+
+        <p class="muted">
+            Search your city above and select an approximate
+            charging locality on the map.
+        </p>
+
+        <form id="hostForm">
+
+            <label>Charging Point Name</label>
+            <input id="chargerName" required
+                   placeholder="Example: Green EV Charging">
+
+            <label>City and Locality</label>
+            <input id="chargerArea" required
+                   placeholder="Example: Jayanagar, Bengaluru">
+
+            <label>Charging Type</label>
+            <select id="hostType">
+                <option>Home</option>
+                <option>Shop</option>
+                <option>Public</option>
+            </select>
+
+            <label>Supported Vehicle</label>
+            <select id="hostVehicle">
+                <option value="two-wheeler">
+                    Electric Two-Wheeler
+                </option>
+                <option value="car">
+                    Electric Car
+                </option>
+                <option value="both">
+                    Both Vehicles
+                </option>
+            </select>
+
+            <label>Connector</label>
+            <select id="hostConnector">
+                <option>Portable AC</option>
+                <option>3-pin socket</option>
+                <option>LECCS</option>
+                <option>Type 2</option>
+                <option>CCS2</option>
+            </select>
+
+            <label>Charging Power (kW)</label>
+            <input id="hostPower" type="number"
+                   min="0.1" step="0.1" required>
+
+            <label>Price per kWh (₹)</label>
+            <input id="hostPrice" type="number"
+                   min="0" step="0.1" required>
+
+            <label>Availability</label>
+            <select id="hostAvailability">
+                <option>Available</option>
+                <option>Busy</option>
+            </select>
+
+            <button id="pickLocationButton"
+                    type="button"
+                    class="outline-button">
+                📍 Select Location on Map
+            </button>
+
+            <div class="coordinate-grid">
+
+                <div>
+                    <label>Latitude</label>
+                    <input id="latitude" readonly required>
+                </div>
+
+                <div>
+                    <label>Longitude</label>
+                    <input id="longitude" readonly required>
+                </div>
+
+            </div>
+
+            <label class="check">
+                <input type="checkbox" required>
+                I confirm this is a demonstration listing
+                and does not contain a private home address.
+            </label>
+
+            <label class="check">
+                <input type="checkbox" required>
+                I understand that electrical safety and
+                compatibility require independent verification.
+            </label>
+
+            <button type="submit" class="primary-button">
+                Register Charging Point
+            </button>
+
+            <p id="hostMessage" class="location-status"
+               aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 EV Aggregator | Connect. Charge. Drive.
+</footer>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+
+<script src="map.js"></script>
+
+</body>
+</html>

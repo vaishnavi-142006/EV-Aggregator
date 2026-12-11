@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="data:,">
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EV Aggregator | Charge Anywhere</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Animated Background -->
+
+    <div class="background" aria-hidden="true">
+
+        <div class="orb orb-one"></div>
+        <div class="orb orb-two"></div>
+        <div class="orb orb-three"></div>
+        <div class="grid-overlay"></div>
+
+    </div>
+
+    <!-- Navigation Bar -->
+
+    <header class="navbar">
+
+        <a href="#" class="logo" onclick="goHome()">
+
+            <span class="logo-icon">ϟ</span>
+
+            EV Aggregator
+
+        </a>
+
+        <nav class="nav-links">
+
+            <a href="#" onclick="goHome()">Home</a>
+
+            <a href="#features" onclick="goHome()">Features</a>
+
+            <a href="#how-it-works" onclick="goHome()">
+                How it works
+            </a>
+
+        </nav>
+
+        <button class="outline-btn"
+                onclick="openLogin('user')">
+
+            Sign In ↗
+
+        </button>
+
+    </header>
+
+    <!-- Home Page -->
+
+    <main id="homePage">
+
+        <section class="hero">
+
+            <div class="eyebrow">
+
+                <span class="live-dot"></span>
+
+                THE FUTURE OF ELECTRIC MOBILITY
+
+            </div>
+
+            <h1>
+
+                Charge anywhere.
+
+                <span>Ride everywhere.</span>
+
+            </h1>
+
+            <p class="hero-description">
+
+                Discover a smarter way to charge your electric
+                scooter or bike. Connect with public charging
+                stations, homes and local businesses through
+                one intelligent platform.
+
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn"
+                        onclick="openLogin('user')">
+
+                    Find a Charger ↗
+
+                </button>
+
+                <button class="outline-btn"
+                        onclick="openLogin('host')">
+
+                    Become a Host →
+
+                </button>
+
+            </div>
+
+            <!-- Animated EV Illustration -->
+
+            <div class="ev-visual">
+
+                <div class="energy-ring ring-one"></div>
+                <div class="energy-ring ring-two"></div>
+                <div class="energy-ring ring-three"></div>
+
+                <div class="floating-card battery-card">
+
+                    <small>DEMO BATTERY</small>
+
+                    <h3>82%</h3>
+
+                    <div class="battery-track">
+
+                        <div class="battery-fill"></div>
+
+                    </div>
+
+                </div>
+
+                <svg class="scooter"
+                     viewBox="0 0 500 250"
+                     xmlns="http://www.w3.org/2000/svg"
+                     aria-label="Electric scooter illustration"
+                     role="img">
+
+                    <defs>
+
+                        <linearGradient id="bodyGradient">
+
+                            <stop offset="0%"
+                                  stop-color="#417b72"/>
+
+                            <stop offset="50%"
+                                  stop-color="#e1fff4"/>
+
+                            <stop offset="100%"
+                                  stop-color="#45b49b"/>
+
+                        </linearGradient>
+
+                    </defs>
+
+                    <ellipse cx="250" cy="220"
+                             rx="160" ry="12"
+                             fill="#000000"
+                             opacity="0.35"/>
+
+                    <!-- Wheels -->
+
+                    <circle cx="135" cy="180" r="39"
+                            fill="#101c22"
+                            stroke="#78938f"
+                            stroke-width="6"/>
+
+                    <circle cx="135" cy="180" r="17"
+                            fill="#344b4b"
+                            stroke="#b6e7d5"/>
+
+                    <circle cx="365" cy="180" r="39"
+                            fill="#101c22"
+                            stroke="#78938f"
+                            stroke-width="6"/>
+
+                    <circle cx="365" cy="180" r="17"
+                            fill="#344b4b"
+                            stroke="#b6e7d5"/>
+
+                    <!-- Scooter Body -->
+
+                    <path d="M90 153
+                             Q90 86 150 86
+                             L230 92
+                             L251 165
+                             L290 165
+                             L320 65
+                             L345 70
+                             L369 145
+                             Q320 133 305 193
+                             L185 193
+                             Q179 143 135 143 Z"
+
+                          fill="url(#bodyGradient)"
+                          stroke="#c0ffea"
+                          stroke-width="2"/>
+
+                    <!-- Seat -->
+
+                    <path d="M135 86
+                             Q125 70 145 69
+                             L230 69
+                             Q245 76 230 89 Z"
+
+                          fill="#101d22"/>
+
+                    <!-- Handle -->
+
+                    <path d="M365 180 L330 38 L360 35"
+                          stroke="#a3bcb9"
+                          stroke-width="9"
+                          stroke-linecap="round"
+                          fill="none"/>
+
+                    <!-- Headlight -->
+
+                    <path d="M326 68 L349 68 L353 84 L326 84 Z"
+                          fill="#dcfff3"/>
+
+                    <!-- Battery Cover -->
+
+                    <path d="M157 110 L215 110 L232 150
+                             L181 150 Z"
+
+                          fill="#246e60"/>
+
+                    <!-- Electric Symbol -->
+
+                    <path d="M199 114 L181 133 L196 133
+                             L187 148 L213 125 L198 125 Z"
+
+                          fill="#a7ffd1"/>
+
+                </svg>
+
+                <div class="floating-card charging-card">
+
+                    <span class="charging-icon">ϟ</span>
+
+                    <div>
+
+                        <strong>Smart Charging</strong>
+
+                        <small>Connected mobility</small>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="vehicle-label">
+
+                BUILT FOR ELECTRIC TWO-WHEELERS
+
+            </div>
+
+        </section>
+
+        <!-- Features -->
+
+        <section id="features" class="section">
+
+            <p class="section-label">ONE CONNECTED PLATFORM</p>
+
+            <h2>Everything you need to stay charged.</h2>
+
+            <div class="feature-grid">
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">⌖</div>
+
+                    <h3>Discover Chargers</h3>
+
+                    <p>
+
+                        Find public stations and community
+                        charging points in one place.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">ϟ</div>
+
+                    <h3>Smart Booking</h3>
+
+                    <p>
+
+                        Compare charging prices and request
+                        convenient charging slots.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">✧</div>
+
+                    <h3>AI Assistant</h3>
+
+                    <p>
+
+                        Planned intelligent guidance for
+                        charging, compatibility and EV care.
+
+                    </p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <div class="feature-icon">₹</div>
+
+                    <h3>Earn as a Host</h3>
+
+                    <p>
+
+                        Share suitable charging facilities
+                        and manage charging requests.
+
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- How It Works -->
+
+        <section id="how-it-works" class="section">
+
+            <p class="section-label">SIMPLE. SMART. CONNECTED.</p>
+
+            <h2>Your next charge in three steps.</h2>
+
+            <div class="steps-grid">
+
+                <article class="feature-card">
+
+                    <span class="step-number">01</span>
+
+                    <h3>Discover</h3>
+
+                    <p>Search for suitable charging stations.</p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <span class="step-number">02</span>
+
+                    <h3>Connect</h3>
+
+                    <p>Choose a charger and request a slot.</p>
+
+                </article>
+
+                <article class="feature-card">
+
+                    <span class="step-number">03</span>
+
+                    <h3>Charge</h3>
+
+                    <p>Charge after confirmation and compatibility checks.</p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Host Promotion -->
+
+        <section class="host-banner">
+
+            <p class="section-label">POWER YOUR COMMUNITY</p>
+
+            <h2>Your charger. New opportunities.</h2>
+
+            <p>
+
+                Join our community of charging hosts and
+                help build a connected electric future.
+
+            </p>
+
+            <button class="primary-btn"
+                    onclick="openLogin('host')">
+
+                Become a Charging Host ↗
+
+            </button>
+
+        </section>
+
+        <footer>
+
+            <strong>ϟ EV Aggregator</strong>
+
+            <p>Connect. Charge. Ride Sustainably.</p>
+
+            <small>
+
+                © 2026 EV Aggregator · Academic Mini Project
+
+            </small>
+
+        </footer>
+
+    </main>
+
+    <!-- Login Page -->
+
+    <section id="loginPage" class="login-page hidden">
+
+        <div class="login-card">
+
+            <button class="back-btn" onclick="goHome()">
+
+                ← Back to Home
+
+            </button>
+
+            <div class="login-icon" id="loginIcon">ϟ</div>
+
+            <h2 id="loginTitle">EV User Login</h2>
+
+            <p id="loginSubtitle">
+
+                Welcome to smarter charging.
+
+            </p>
+
+            <form id="loginForm">
+
+                <label for="email">Email Address</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="Enter your email"
+                       required>
+
+                <label for="password">Password</label>
+
+                <div class="password-container">
+
+                    <input type="password"
+                           id="password"
+                           placeholder="Enter your password"
+                           minlength="8"
+                           required>
+
+                    <button type="button"
+                            id="passwordToggle"
+                            onclick="togglePassword()">
+
+                        Show
+
+                    </button>
+
+                </div>
+
+                <button type="submit"
+                        class="primary-btn full-width"
+                        id="loginButton">
+
+                    Sign In →
+
+                </button>
+
+                <p id="message" role="status"></p>
+
+            </form>
+
+            <p class="switch-text">
+
+                <button onclick="switchRole()"
+                        class="text-btn"
+                        id="switchRoleButton">
+
+                    Sign in as Charging Host
+
+                </button>
+
+            </p>
+
+            <div class="demo-note">
+
+                Prototype login — use fictional credentials.
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Dashboard -->
+
+    <section id="dashboardPage"
+             class="dashboard-page hidden">
+
+        <aside class="sidebar">
+
+            <h2>ϟ EV Aggregator</h2>
+
+            <p id="portalName"></p>
+
+            <div id="dashboardMenu"></div>
+
+            <button class="logout-btn" onclick="logout()">
+
+                Logout →
+
+            </button>
+
+        </aside>
+
+        <main class="dashboard-main">
+
+            <div class="dashboard-header">
+
+                <div>
+
+                    <h1 id="welcomeTitle"></h1>
+
+                    <p id="dashboardEmail"></p>
+
+                </div>
+
+                <div class="avatar">EV</div>
+
+            </div>
+
+            <div id="dashboardContent"></div>
+
+        </main>
+
+    </section>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Booking | EV Aggregator</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet" href="booking.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        ⚡ EV Aggregator
+    </a>
+
+    <nav>
+
+        <a href="user-dashboard.html">EV Dashboard</a>
+
+        <a href="host-dashboard.html">Host Dashboard</a>
+
+        <button id="notificationBell"
+                class="notification-button"
+                type="button">
+
+            🔔 Notifications
+
+            <span id="notificationCount">0</span>
+
+        </button>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="tag">
+            SMART CHARGING EXPERIENCE
+        </span>
+
+        <h1>Book. Connect. Charge.</h1>
+
+        <p>
+            Request charging slots and manage
+            booking confirmations.
+        </p>
+
+    </section>
+
+    <p class="demo-notice">
+
+        Frontend demonstration only —
+        no real charging reservations are made.
+
+    </p>
+
+    <div id="toast" role="status" hidden></div>
+
+    <!-- DEMO ACCOUNT SELECTION -->
+
+    <section class="panel">
+
+        <h2>Select Demo Account</h2>
+
+        <select id="demoAccount">
+
+            <option value="user">
+                EV User
+            </option>
+
+            <option value="host1">
+                Charging Host 1
+            </option>
+
+            <option value="host2">
+                Charging Host 2
+            </option>
+
+        </select>
+
+    </section>
+
+    <!-- USER BOOKING FORM -->
+
+    <section id="userSection" class="panel">
+
+        <h2>⚡ Book Charging Slot</h2>
+
+        <form id="bookingForm">
+
+            <label for="vehicleType">
+                Vehicle type
+            </label>
+
+            <select id="vehicleType">
+
+                <option value="bike">
+                    🛵 Electric Two-Wheeler
+                </option>
+
+                <option value="car">
+                    🚘 Electric Car
+                </option>
+
+            </select>
+
+            <label for="chargerSelect">
+                Charging point
+            </label>
+
+            <select id="chargerSelect" required>
+            </select>
+
+            <label for="bookingDate">
+                Booking date
+            </label>
+
+            <input type="date"
+                   id="bookingDate"
+                   required>
+
+            <label for="bookingTime">
+                Starting time
+            </label>
+
+            <input type="time"
+                   id="bookingTime"
+                   required>
+
+            <label for="duration">
+                Charging duration (hours)
+            </label>
+
+            <input type="number"
+                   id="duration"
+                   min="0.5"
+                   max="12"
+                   step="0.5"
+                   value="2"
+                   required>
+
+            <label for="energy">
+                Required energy (kWh)
+            </label>
+
+            <input type="number"
+                   id="energy"
+                   min="0.1"
+                   step="0.1"
+                   value="2"
+                   required>
+
+            <p id="estimatedCost" class="result"></p>
+
+            <button type="submit" class="btn">
+
+                Send Booking Request
+
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- HOST INFORMATION -->
+
+    <section id="hostSection" class="panel" hidden>
+
+        <h2 id="hostTitle">Charging Host</h2>
+
+        <p class="muted">
+
+            Review incoming requests and
+            accept or reject them.
+
+        </p>
+
+        <!-- NOTIFICATION SOUND CONTROL -->
+
+        <div class="sound-control">
+
+            <button id="enableSound"
+                    class="sound-btn"
+                    type="button">
+
+                🔔 Enable Notification Sound
+
+            </button>
+
+            <p id="soundStatus"
+               class="muted"
+               role="status">
+
+                Notification sound is disabled.
+                Enable it to receive booking alerts.
+
+            </p>
+
+        </div>
+
+        <!-- INCOMING BOOKING ALERT -->
+
+        <div id="incomingAlert"
+             class="incoming-alert"
+             role="status"
+             hidden>
+
+            <div class="ringing-icon">
+
+                🔔
+
+            </div>
+
+            <h2>Incoming Booking Request!</h2>
+
+            <p>
+
+                An EV user has requested
+                a charging slot.
+
+            </p>
+
+            <p id="incomingRequestCount"></p>
+
+            <p>
+
+                Please accept or reject
+                the pending booking requests.
+
+            </p>
+
+            <a href="#bookingRequests"
+               class="btn">
+
+                View Booking Requests
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- NOTIFICATION PANEL -->
+
+    <section id="notificationPanel"
+             class="panel"
+             hidden>
+
+        <h2>🔔 Notifications</h2>
+
+        <div id="notificationList"></div>
+
+    </section>
+
+    <!-- BOOKINGS -->
+
+    <section id="bookingRequests">
+
+        <h2 id="bookingHeading">
+
+            My Bookings
+
+        </h2>
+
+        <div id="bookingList"
+             class="card-grid">
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © 2026 EV Aggregator |
+    Connect. Charge. Drive.
+
+</footer>
+
+<!-- CONTINUOUS BOOKING RINGTONE -->
+
+<audio id="bookingRingtone"
+       loop
+       preload="auto">
+
+    <source src="ringtone.mp3"
+            type="audio/mpeg">
+
+</audio>
+
+<!-- BOOKING JAVASCRIPT -->
+
+<script src="booking-client.js"></script>
+
+</body>
+
+</html>

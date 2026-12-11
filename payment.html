@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment | EV Aggregator</title>
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="payment.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <a href="index.html" class="logo">⚡ EV Aggregator</a>
+    <nav>
+        <a href="user-dashboard.html">Dashboard</a>
+        <a href="booking.html">Bookings</a>
+        <a href="session.html">Charging Session</a>
+    </nav>
+</header>
+
+<main class="container">
+
+    <section class="hero">
+        <span class="tag">SMART PAYMENT EXPERIENCE</span>
+        <h1>Charge. Pay. Drive.</h1>
+        <p>Review your charging bill and complete your payment.</p>
+    </section>
+
+    <p class="demo-notice">
+        Academic prototype — simulated payments only.
+        No real money will be transferred.
+    </p>
+
+    <section class="payment-card">
+
+        <div class="payment-heading">
+            <span class="payment-icon">⚡</span>
+            <h2>Charging Invoice</h2>
+            <p id="invoiceId"></p>
+        </div>
+
+        <div class="bill-row">
+            <span>Booking ID</span>
+            <strong id="bookingId">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Charging Point</span>
+            <strong id="chargerName">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Vehicle Type</span>
+            <strong id="vehicleName">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Energy Consumed</span>
+            <strong id="energyConsumed">—</strong>
+        </div>
+
+        <div class="bill-row">
+            <span>Price per kWh</span>
+            <strong id="pricePerKwh">—</strong>
+        </div>
+
+        <div class="total-section">
+            <p>Total Payable Amount</p>
+            <h1 id="totalAmount">₹0.00</h1>
+        </div>
+
+        <h2>Select Payment Method</h2>
+
+        <div class="payment-methods">
+
+            <label class="payment-option">
+                <input type="radio" name="paymentMethod"
+                       value="UPI" checked>
+                <span>📱 UPI Payment (Demo)</span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="paymentMethod"
+                       value="Card">
+                <span>💳 Card Payment (Demo)</span>
+            </label>
+
+            <label class="payment-option">
+                <input type="radio" name="paymentMethod"
+                       value="Wallet">
+                <span>💰 Digital Wallet (Demo)</span>
+            </label>
+
+        </div>
+
+        <button id="payButton" class="btn pay-button" disabled>
+            Complete Demo Payment
+        </button>
+
+        <p id="paymentMessage" role="status"></p>
+
+    </section>
+
+    <section id="receipt" class="payment-card" hidden>
+
+        <div class="success-icon">✓</div>
+
+        <h2>Payment Successful</h2>
+
+        <p>Your simulated charging payment is complete.</p>
+
+        <div id="receiptDetails"></div>
+
+        <button id="printReceipt" class="btn">
+            Print Receipt
+        </button>
+
+        <a href="user-dashboard.html" class="btn back-button">
+            Back to Dashboard
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 EV Aggregator | Connect. Charge. Drive.
+</footer>
+
+<script src="payment.js"></script>
+
+</body>
+</html>

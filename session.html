@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Charging Session | EV Aggregator</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="session.css">
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        ⚡ EV Aggregator
+    </a>
+
+    <nav>
+        <a href="user-dashboard.html">EV Dashboard</a>
+        <a href="host-dashboard.html">Host Dashboard</a>
+        <a href="booking.html">Bookings</a>
+        <a href="#history">Charging History</a>
+        <a href="payment.html">Payments</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="tag">
+            SMART CHARGING EXPERIENCE
+        </span>
+
+        <h1>Power Your Journey.</h1>
+
+        <p>
+            Monitor your charging session,
+            track energy consumption and charging costs.
+        </p>
+
+    </section>
+
+    <div class="session-notice">
+
+        Academic prototype — simulated charging readings
+        and payments. No physical charger is controlled.
+
+    </div>
+
+    <!-- DEMO ROLE SELECTION -->
+
+    <section class="panel">
+
+        <h2>Select Demo View</h2>
+
+        <select id="sessionRole">
+
+            <option value="user">
+                EV User
+            </option>
+
+            <option value="host">
+                Charging Host
+            </option>
+
+        </select>
+
+    </section>
+
+    <!-- SESSION CONFIGURATION -->
+
+    <section class="panel" id="setupSection">
+
+        <h2>⚡ Configure Charging Session</h2>
+
+        <form id="sessionForm">
+
+            <label for="bookingId">
+                Booking Reference
+            </label>
+
+            <input id="bookingId"
+                   value="DEMO-001"
+                   required>
+
+            <label for="chargerName">
+                Charging Point Name
+            </label>
+
+            <input id="chargerName"
+                   value="Community EV Charger"
+                   required>
+
+            <label for="vehicleType">
+                Select Vehicle
+            </label>
+
+            <select id="vehicleType">
+
+                <option value="bike">
+                    🛵 Electric Two-Wheeler
+                </option>
+
+                <option value="car">
+                    🚘 Electric Car
+                </option>
+
+            </select>
+
+            <label for="batteryCapacity">
+                Battery Capacity (kWh)
+            </label>
+
+            <input id="batteryCapacity"
+                   type="number"
+                   min="0.1"
+                   max="200"
+                   step="0.1"
+                   value="3"
+                   required>
+
+            <label for="initialBattery">
+                Current Battery Percentage
+            </label>
+
+            <input id="initialBattery"
+                   type="number"
+                   min="0"
+                   max="99"
+                   value="20"
+                   required>
+
+            <label for="targetBattery">
+                Target Battery Percentage
+            </label>
+
+            <input id="targetBattery"
+                   type="number"
+                   min="1"
+                   max="100"
+                   value="100"
+                   required>
+
+            <label for="chargingPower">
+                Effective Charging Power (kW)
+            </label>
+
+            <input id="chargingPower"
+                   type="number"
+                   min="0.1"
+                   max="350"
+                   step="0.1"
+                   value="1"
+                   required>
+
+            <!-- CHARGING TARIFF -->
+
+            <label for="pricePerKwh">
+                Agreed Charging Price (₹/kWh)
+            </label>
+
+            <input id="pricePerKwh"
+                   type="number"
+                   min="0"
+                   step="0.01"
+                   placeholder="From accepted booking"
+                   readonly>
+
+            <p class="muted">
+                The agreed tariff will be retrieved
+                from the accepted booking.
+            </p>
+
+            <button class="btn" type="submit">
+                Prepare Charging Session
+            </button>
+
+        </form>
+
+    </section>
+
+    <!-- LIVE CHARGING SESSION -->
+
+    <section id="liveSession" hidden>
+
+        <div class="charging-panel">
+
+            <div class="session-header">
+
+                <div>
+
+                    <span class="tag">
+                        LIVE SESSION SIMULATION
+                    </span>
+
+                    <h2 id="stationName">
+                        Community EV Charger
+                    </h2>
+
+                    <p id="vehicleName"></p>
+
+                    <p id="bookingReference"></p>
+
+                </div>
+
+                <span id="sessionStatus"
+                      class="session-status">
+                    Ready
+                </span>
+
+            </div>
+
+            <!-- BATTERY DISPLAY -->
+
+            <div class="battery-area">
+
+                <div class="battery">
+
+                    <div id="batteryFill"
+                         class="battery-fill">
+                    </div>
+
+                    <span class="battery-icon">⚡</span>
+
+                </div>
+
+                <h1 id="batteryPercentage">
+                    20%
+                </h1>
+
+                <p id="chargingText">
+                    Waiting to start charging
+                </p>
+
+            </div>
+
+            <div class="progress-track">
+
+                <div id="progressBar"
+                     class="progress-fill">
+                </div>
+
+            </div>
+
+            <!-- CHARGING STATISTICS -->
+
+            <div class="charging-stats">
+
+                <div class="stat-card">
+
+                    <p>Energy Delivered</p>
+
+                    <h2 id="energyDelivered">
+                        0.00 kWh
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Charging Power</p>
+
+                    <h2 id="powerDisplay">
+                        0.00 kW
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Simulated Duration</p>
+
+                    <h2 id="elapsedTime">
+                        00:00:00
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Estimated Remaining</p>
+
+                    <h2 id="remainingTime">
+                        00:00:00
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Agreed Charging Tariff</p>
+
+                    <h2 id="tariffDisplay">
+                        —
+                    </h2>
+
+                </div>
+
+                <div class="stat-card">
+
+                    <p>Current Charging Cost</p>
+
+                    <h2 id="liveCost">
+                        ₹0.00
+                    </h2>
+
+                </div>
+
+            </div>
+
+            <!-- HOST CONTROLS -->
+
+            <div id="hostControls"
+                 class="session-actions"
+                 hidden>
+
+                <button id="startCharging"
+                        class="btn"
+                        type="button">
+
+                    ⚡ Start Charging
+
+                </button>
+
+                <button id="stopCharging"
+                        class="stop-btn"
+                        type="button">
+
+                    Stop Charging
+
+                </button>
+
+            </div>
+
+            <p id="userInformation"
+               class="muted">
+
+                Your charging host controls
+                the charging session.
+
+            </p>
+
+            <button id="newSession"
+                    class="btn secondary"
+                    type="button"
+                    hidden>
+
+                Prepare Another Session
+
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- COMPLETION MESSAGE -->
+
+    <div id="sessionMessage"
+         class="session-message"
+         role="status"
+         aria-live="polite"
+         hidden>
+    </div>
+
+    <!-- AUTOMATIC BILL GENERATION -->
+
+    <section id="billingSection"
+             class="panel billing-panel"
+             hidden>
+
+        <div class="billing-heading">
+
+            <span class="billing-icon">✓</span>
+
+            <h2>Charging Completed Successfully</h2>
+
+            <p>
+                Your charging invoice is ready.
+            </p>
+
+        </div>
+
+        <div class="billing-row">
+
+            <span>Booking ID</span>
+
+            <strong id="billBookingId">—</strong>
+
+        </div>
+
+        <div class="billing-row">
+
+            <span>Charging Point</span>
+
+            <strong id="billChargerName">—</strong>
+
+        </div>
+
+        <div class="billing-row">
+
+            <span>Energy Consumed</span>
+
+            <strong id="billEnergy">—</strong>
+
+        </div>
+
+        <div class="billing-row">
+
+            <span>Price per kWh</span>
+
+            <strong id="billRate">—</strong>
+
+        </div>
+
+        <div class="bill-total">
+
+            <p>Total Payable Amount</p>
+
+            <h1 id="finalAmount">
+                ₹0.00
+            </h1>
+
+        </div>
+
+        <p id="paymentStatus"
+           class="result">
+
+            Payment Pending
+
+        </p>
+
+        <button id="proceedPayment"
+                class="btn payment-btn"
+                type="button"
+                hidden
+                disabled>
+
+            💳 Proceed to Payment →
+
+        </button>
+
+        <p class="muted">
+            Simulated payment only.
+        </p>
+
+    </section>
+
+    <!-- CHARGING HISTORY -->
+
+    <section id="history">
+
+        <h2>Charging Session History</h2>
+
+        <div id="historyList"
+             class="card-grid">
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © 2026 EV Aggregator |
+    Connect. Charge. Drive.
+
+</footer>
+
+<script src="session.js"></script>
+
+</body>
+
+</html>

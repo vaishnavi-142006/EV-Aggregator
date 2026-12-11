@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Host Earnings | EV Aggregator</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link rel="stylesheet" href="earnings.css">
+
+</head>
+
+<body>
+
+<header class="navbar">
+
+    <a href="index.html" class="logo">
+        ⚡ EV Aggregator
+    </a>
+
+    <nav>
+
+        <a href="host-dashboard.html">Host Dashboard</a>
+
+        <a href="booking.html">Bookings</a>
+
+        <a href="session.html?role=host">Charging Sessions</a>
+
+        <a href="#transactions">Transactions</a>
+
+        <a href="index.html">Logout</a>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="tag">
+            CHARGING HOST PORTAL
+        </span>
+
+        <h1>Power More. Earn More.</h1>
+
+        <p>
+            Track your charging revenue, energy supplied
+            and transaction history.
+        </p>
+
+    </section>
+
+    <div class="earnings-notice">
+
+        Academic prototype — all earnings and payments
+        are simulated. No real money is transferred.
+
+    </div>
+
+    <!-- HOST SELECTION -->
+
+    <section class="panel">
+
+        <h2>Select Demo Host</h2>
+
+        <select id="hostSelect">
+
+            <option value="host1">
+                Charging Host 1
+            </option>
+
+            <option value="host2">
+                Charging Host 2
+            </option>
+
+        </select>
+
+    </section>
+
+    <!-- EARNINGS STATISTICS -->
+
+    <div class="earnings-grid">
+
+        <div class="earning-card">
+
+            <span class="earning-icon">💰</span>
+
+            <p>Total Earnings</p>
+
+            <h2 id="totalEarnings">₹0.00</h2>
+
+            <small>All successful payments</small>
+
+        </div>
+
+        <div class="earning-card">
+
+            <span class="earning-icon">📅</span>
+
+            <p>Today's Earnings</p>
+
+            <h2 id="todayEarnings">₹0.00</h2>
+
+            <small>Revenue earned today</small>
+
+        </div>
+
+        <div class="earning-card">
+
+            <span class="earning-icon">📈</span>
+
+            <p>Monthly Earnings</p>
+
+            <h2 id="monthlyEarnings">₹0.00</h2>
+
+            <small>Current month revenue</small>
+
+        </div>
+
+        <div class="earning-card">
+
+            <span class="earning-icon">✅</span>
+
+            <p>Completed Sessions</p>
+
+            <h2 id="completedSessions">0</h2>
+
+            <small>Completed charging sessions</small>
+
+        </div>
+
+        <div class="earning-card">
+
+            <span class="earning-icon">⚡</span>
+
+            <p>Energy Supplied</p>
+
+            <h2 id="totalEnergy">0 kWh</h2>
+
+            <small>Total recorded energy</small>
+
+        </div>
+
+        <div class="earning-card">
+
+            <span class="earning-icon">⏳</span>
+
+            <p>Pending Payments</p>
+
+            <h2 id="pendingPayments">₹0.00</h2>
+
+            <small>Unpaid completed sessions</small>
+
+        </div>
+
+    </div>
+
+    <!-- REVENUE GRAPH -->
+
+    <section class="panel">
+
+        <div class="section-heading">
+
+            <div>
+
+                <h2>Revenue Analytics</h2>
+
+                <p class="muted">
+                    Track your charging business performance.
+                </p>
+
+            </div>
+
+            <select id="chartPeriod">
+
+                <option value="weekly">
+                    Last 7 Days
+                </option>
+
+                <option value="monthly">
+                    Last 6 Months
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="revenueChart" class="revenue-chart"></div>
+
+    </section>
+
+    <!-- TRANSACTION HISTORY -->
+
+    <section id="transactions" class="panel">
+
+        <div class="section-heading">
+
+            <h2>Transaction History</h2>
+
+            <button id="downloadReport"
+                    class="btn"
+                    type="button">
+
+                ⬇ Download Report
+
+            </button>
+
+        </div>
+
+        <div class="filters">
+
+            <input id="searchTransaction"
+                   type="search"
+                   placeholder="Search booking or charger">
+
+            <input id="dateFilter" type="date">
+
+            <select id="paymentFilter">
+
+                <option value="all">All Payments</option>
+
+                <option value="paid">Paid</option>
+
+                <option value="pending">Pending</option>
+
+            </select>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>Booking ID</th>
+
+                        <th>Charging Point</th>
+
+                        <th>Energy</th>
+
+                        <th>Amount</th>
+
+                        <th>Payment Method</th>
+
+                        <th>Date</th>
+
+                        <th>Status</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="transactionList"></tbody>
+
+            </table>
+
+        </div>
+
+        <p id="emptyMessage" class="empty-message" hidden>
+
+            No transactions found.
+
+        </p>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © 2026 EV Aggregator |
+    Smart Charging. Sustainable Future.
+
+</footer>
+
+<script src="earnings.js"></script>
+
+</body>
+
+</html>

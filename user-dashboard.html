@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>EV User | EV Aggregator</title>
+
+    <link rel="icon" href="data:,">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body data-page="user">
+
+<header class="navbar">
+
+    <a class="logo" href="index.html">
+        ⚡ EV Aggregator
+    </a>
+
+    <nav>
+        <a href="#chargers">Find Chargers</a>
+        <a href="map.html">Charging Map</a>
+        <a href="booking.html">Book Slot</a>
+        <a href="session.html">Charging Session</a>
+        <a href="payment.html">Payments</a>
+        <a href="#bookings">My Bookings</a>
+        <a href="#calculator">Cost Calculator</a>
+        <a href="index.html">Logout</a>
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="tag">SMART EV CHARGING</span>
+
+        <h1>Power your next journey.</h1>
+
+        <p>
+            Find public and community EV charging points.
+        </p>
+
+    </section>
+
+    <h2>Select your vehicle</h2>
+
+    <div class="vehicle-grid">
+
+        <button class="vehicle active" data-vehicle="bike">
+
+            <span>🛵</span>
+            <h3>Electric Two-Wheeler</h3>
+            <p>Scooters and bikes</p>
+
+        </button>
+
+        <button class="vehicle" data-vehicle="car">
+
+            <span>🚘</span>
+            <h3>Electric Car</h3>
+            <p>Electric four-wheelers</p>
+
+        </button>
+
+    </div>
+
+    <!-- CHARGING MAP -->
+
+    <section class="map-feature">
+
+        <h2>📍 Find Nearby Charging Stations</h2>
+
+        <p>
+            Discover public, home and shop charging
+            facilities near your location.
+        </p>
+
+        <a href="map.html" class="map-link">
+            Explore Charging Map →
+        </a>
+
+    </section>
+
+    <!-- SMART BOOKING -->
+
+    <section class="map-feature">
+
+        <h2>📅 Smart Slot Booking</h2>
+
+        <p>
+            Book a charging slot and receive confirmation
+            from your charging host.
+        </p>
+
+        <a href="booking.html" class="map-link">
+            Book Charging Slot →
+        </a>
+
+    </section>
+
+    <!-- CHARGING SESSION -->
+
+    <section class="map-feature">
+
+        <h2>🔋 Live Charging Session</h2>
+
+        <p>
+            Monitor your battery percentage,
+            energy consumption and charging progress.
+        </p>
+
+        <a href="session.html" class="map-link">
+            View Charging Session →
+        </a>
+
+    </section>
+
+    <!-- PAYMENT MODULE -->
+
+    <section class="map-feature">
+
+        <h2>💳 Charging Payments</h2>
+
+        <p>
+            View your charging invoice, complete
+            simulated payments and generate receipts.
+        </p>
+
+        <a href="payment.html" class="map-link">
+            View Payments →
+        </a>
+
+        <a href="payment.html?demo=true"
+           class="map-link">
+            Try Demo Payment →
+        </a>
+
+    </section>
+
+    <!-- CHARGER DISCOVERY -->
+
+    <section id="chargers">
+
+        <h2>Discover Charging Points</h2>
+
+        <p class="muted">
+            Academic prototype — demo listings only
+        </p>
+
+        <div class="filters">
+
+            <input id="search"
+                   type="search"
+                   placeholder="Search area or charger name">
+
+            <select id="typeFilter">
+
+                <option value="all">
+                    All charging types
+                </option>
+
+                <option value="Public">
+                    Public stations
+                </option>
+
+                <option value="Home">
+                    Home chargers
+                </option>
+
+                <option value="Shop">
+                    Shop chargers
+                </option>
+
+            </select>
+
+            <select id="sortFilter">
+
+                <option value="default">
+                    Default sorting
+                </option>
+
+                <option value="price">
+                    Lowest price
+                </option>
+
+                <option value="power">
+                    Highest power
+                </option>
+
+            </select>
+
+        </div>
+
+        <div id="chargerList"
+             class="card-grid">
+        </div>
+
+    </section>
+
+    <!-- COST CALCULATOR -->
+
+    <section id="calculator" class="panel">
+
+        <h2>Charging Cost Calculator</h2>
+
+        <form id="calculatorForm">
+
+            <label for="energy">
+                Energy required (kWh)
+            </label>
+
+            <input id="energy"
+                   type="number"
+                   min="0.1"
+                   step="0.1"
+                   value="2"
+                   required>
+
+            <label for="rate">
+                Charging price (₹/kWh)
+            </label>
+
+            <input id="rate"
+                   type="number"
+                   min="0"
+                   step="0.1"
+                   value="12"
+                   required>
+
+            <label for="power">
+                Charger power (kW)
+            </label>
+
+            <input id="power"
+                   type="number"
+                   min="0.1"
+                   step="0.1"
+                   value="1"
+                   required>
+
+            <button class="btn" type="submit">
+                Calculate
+            </button>
+
+        </form>
+
+        <p id="calculationResult" class="result"></p>
+
+    </section>
+
+    <!-- BOOKING HISTORY -->
+
+    <section id="bookings">
+
+        <h2>My Booking Requests</h2>
+
+        <div id="bookingList"
+             class="card-grid">
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © 2026 EV Aggregator |
+    Connect. Charge. Drive.
+
+</footer>
+
+<script src="dashboard.js"></script>
+
+</body>
+</html>

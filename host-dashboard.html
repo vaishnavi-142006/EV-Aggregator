@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Charging Host | EV Aggregator</title>
+
+    <link rel="icon" href="data:,">
+
+    <link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body data-page="host">
+
+<header class="navbar">
+
+    <a class="logo" href="index.html">
+        ⚡ EV Aggregator
+    </a>
+
+    <nav>
+
+        <a href="#register">Add Charger</a>
+
+        <a href="#myChargers">My Chargers</a>
+
+        <a href="#requests">Booking Requests</a>
+
+        <a href="session.html?role=host">
+            Charging Sessions
+        </a>
+
+        <a href="earnings.html">
+            💰 Earnings
+        </a>
+
+        <a href="booking.html?role=host"
+           class="notification-link">
+
+            🔔 Notifications
+
+        </a>
+
+        <a href="index.html">Logout</a>
+
+    </nav>
+
+</header>
+
+<main class="container">
+
+    <section class="hero">
+
+        <span class="tag">
+            CHARGING HOST PORTAL
+        </span>
+
+        <h1>Share your charger. Power the future.</h1>
+
+        <p>
+            Help EV owners discover charging
+            facilities and earn by sharing your charger.
+        </p>
+
+    </section>
+
+    <!-- HOST STATISTICS -->
+
+    <div class="stats-grid">
+
+        <div class="panel">
+
+            <p>Total Chargers</p>
+
+            <h2 id="totalChargers">0</h2>
+
+        </div>
+
+        <div class="panel">
+
+            <p>Pending Requests</p>
+
+            <h2 id="pendingRequests">0</h2>
+
+        </div>
+
+        <div class="panel">
+
+            <p>Accepted Requests</p>
+
+            <h2 id="acceptedRequests">0</h2>
+
+        </div>
+
+    </div>
+
+    <!-- HOST EARNINGS AND REVENUE -->
+
+    <section id="earnings" class="panel">
+
+        <span class="tag">
+            HOST EARNINGS AND ANALYTICS
+        </span>
+
+        <h2 style="margin-top: 15px;">
+            💰 Power More. Earn More.
+        </h2>
+
+        <p class="muted">
+
+            Monitor your charging revenue,
+            completed sessions, energy supplied
+            and payment transactions.
+
+        </p>
+
+        <div class="stats-grid"
+             style="margin-top: 25px;">
+
+            <div class="panel">
+
+                <h3>💰 Revenue Tracking</h3>
+
+                <p class="muted">
+                    View daily, monthly and total earnings.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>📊 Revenue Analytics</h3>
+
+                <p class="muted">
+                    Explore weekly and monthly
+                    charging revenue graphs.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>🧾 Payment History</h3>
+
+                <p class="muted">
+                    Track completed and pending payments
+                    and download transaction reports.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div style="display: flex;
+                    flex-wrap: wrap;
+                    gap: 15px;">
+
+            <a href="earnings.html"
+               class="btn"
+               style="text-decoration: none;">
+
+                View Earnings Dashboard →
+
+            </a>
+
+            <a href="earnings.html#transactions"
+               class="btn secondary"
+               style="text-decoration: none;">
+
+                View Transaction History →
+
+            </a>
+
+        </div>
+
+        <p class="muted" style="margin-top: 15px;">
+
+            Academic prototype — earnings and
+            payments are simulated.
+
+        </p>
+
+    </section>
+
+    <!-- REAL TIME NOTIFICATIONS -->
+
+    <section class="live-feature">
+
+        <span class="tag">
+            HOST NOTIFICATION CENTRE
+        </span>
+
+        <h2>🔔 Incoming Charging Requests</h2>
+
+        <p>
+            Receive charging requests from EV users,
+            review their booking details and accept
+            or reject their requests.
+        </p>
+
+        <div class="notification-preview">
+
+            <div class="notification-icon">
+                🔔
+            </div>
+
+            <h3>Booking Notification Centre</h3>
+
+            <p>
+                Open the booking portal to manage
+                your charging requests.
+            </p>
+
+            <a href="booking.html?role=host"
+               class="map-link">
+
+                Manage Live Requests →
+
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- CHARGING SESSION MANAGEMENT -->
+
+    <section class="panel">
+
+        <span class="tag">
+            SMART CHARGING MANAGEMENT
+        </span>
+
+        <h2 style="margin-top: 15px;">
+            ⚡ Manage Charging Sessions
+        </h2>
+
+        <p class="muted">
+
+            Start and stop simulated charging sessions,
+            monitor battery percentage, track energy
+            consumption and prepare charging bills.
+
+        </p>
+
+        <div class="stats-grid"
+             style="margin-top: 25px;">
+
+            <div class="panel">
+
+                <h3>🔋 Battery Monitoring</h3>
+
+                <p class="muted">
+                    Track simulated vehicle battery levels.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>⚡ Energy Consumption</h3>
+
+                <p class="muted">
+                    Monitor the simulated energy delivered
+                    during each charging session.
+                </p>
+
+            </div>
+
+            <div class="panel">
+
+                <h3>🧾 Automatic Billing</h3>
+
+                <p class="muted">
+                    Calculate charging costs based on
+                    energy consumption and charging tariff.
+                </p>
+
+            </div>
+
+        </div>
+
+        <a href="session.html?role=host"
+           class="btn"
+           style="text-decoration: none;">
+
+            Open Charging Session Portal →
+
+        </a>
+
+    </section>
+
+    <!-- MAP REGISTRATION -->
+
+    <section class="map-feature">
+
+        <span class="tag">
+            EXPAND CHARGING NETWORK
+        </span>
+
+        <h2>📍 Register Charging Location</h2>
+
+        <p>
+            Add your charging facility to the
+            EV Aggregator network using an
+            interactive map.
+        </p>
+
+        <a href="map.html#hostSection"
+           class="map-link">
+
+            Register Charger on Map →
+
+        </a>
+
+    </section>
+
+    <!-- CHARGER REGISTRATION -->
+
+    <section id="register" class="panel">
+
+        <h2>Register Your Charging Point</h2>
+
+        <form id="chargerForm">
+
+            <label for="chargerName">
+                Charging point name
+            </label>
+
+            <input id="chargerName"
+                   required
+                   placeholder="Enter charging point name">
+
+            <label for="location">
+                City or locality
+            </label>
+
+            <input id="location"
+                   required
+                   placeholder="Example: Davanagere">
+
+            <label for="chargerType">
+                Charging facility type
+            </label>
+
+            <select id="chargerType">
+
+                <option>Home</option>
+
+                <option>Shop</option>
+
+                <option>Public</option>
+
+            </select>
+
+            <label for="vehicleType">
+                Supported vehicle
+            </label>
+
+            <select id="vehicleType">
+
+                <option value="bike">
+                    Electric Two-Wheeler
+                </option>
+
+                <option value="car">
+                    Electric Car
+                </option>
+
+                <option value="both">
+                    Both
+                </option>
+
+            </select>
+
+            <label for="connector">
+                Connector type
+            </label>
+
+            <select id="connector">
+
+                <option>
+                    Manufacturer-approved connector
+                </option>
+
+                <option>3-pin socket</option>
+
+                <option>Type 2 AC</option>
+
+                <option>CCS2 DC</option>
+
+            </select>
+
+            <label for="chargerPower">
+                Charging power (kW)
+            </label>
+
+            <input id="chargerPower"
+                   type="number"
+                   min="0.1"
+                   step="0.1"
+                   required>
+
+            <label for="chargerPrice">
+                Price per kWh (₹)
+            </label>
+
+            <input id="chargerPrice"
+                   type="number"
+                   min="0"
+                   step="0.1"
+                   required>
+
+            <label for="startTime">
+                Available from
+            </label>
+
+            <input id="startTime"
+                   type="time"
+                   required>
+
+            <label for="endTime">
+                Available until
+            </label>
+
+            <input id="endTime"
+                   type="time"
+                   required>
+
+            <h3>Safety Checklist</h3>
+
+            <label class="check">
+
+                <input type="checkbox" required>
+
+                Suitable electrical installation
+
+            </label>
+
+            <label class="check">
+
+                <input type="checkbox" required>
+
+                Appropriate earthing and electrical protection
+
+            </label>
+
+            <label class="check">
+
+                <input type="checkbox" required>
+
+                Compatible charging equipment
+
+            </label>
+
+            <p class="muted">
+
+                Self-declared checklist only.
+                Electrical safety is not independently verified.
+
+            </p>
+
+            <button class="btn" type="submit">
+
+                Register Charger
+
+            </button>
+
+            <p id="hostMessage"
+               class="result"
+               aria-live="polite"></p>
+
+        </form>
+
+    </section>
+
+    <!-- REGISTERED CHARGERS -->
+
+    <section id="myChargers">
+
+        <h2>My Charging Points</h2>
+
+        <div id="hostChargerList"
+             class="card-grid"></div>
+
+    </section>
+
+    <!-- BOOKING REQUESTS -->
+
+    <section id="requests">
+
+        <h2>Booking Requests</h2>
+
+        <div id="requestList"
+             class="card-grid"></div>
+
+        <a href="booking.html?role=host"
+           class="map-link">
+
+            Open Live Booking Portal →
+
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+
+    © 2026 EV Aggregator |
+    Smart Charging. Sustainable Future.
+
+</footer>
+
+<script src="dashboard.js"></script>
+
+</body>
+
+</html>
